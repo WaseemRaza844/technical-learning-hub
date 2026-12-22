@@ -1,4 +1,7 @@
 # Technical Learning Hub
+
+**Live application:** https://waseemraza844.github.io/technical-learning-hub/
+
 An interactive technical learning and interview preparation platform covering GenAI, machine learning, software engineering, wireless networks, and system design.
 
 ## Start now: GenAI entry-level sprint
