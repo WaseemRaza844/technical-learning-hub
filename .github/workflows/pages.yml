@@ -25,10 +25,12 @@ jobs:
           node --check docs/app.js
           node --check docs/data/genai.js
           node scripts/validate-site.cjs
+      - name: Assemble explicit website root
+        run: node scripts/build-site.cjs
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
 
   deploy:
     needs: validate
@@ -46,3 +48,9 @@ jobs:
       - name: Deploy validated website
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the public application URL
+        run: node scripts/verify-live.cjs

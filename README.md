@@ -27,7 +27,7 @@ One-time activation:
 3. Open [Actions → Validate and deploy learning hub](https://github.com/WaseemRaza844/technical-learning-hub/actions/workflows/pages.yml), select Run workflow, and use main.
 4. After the deployment job succeeds, open the URL in its github-pages environment.
 
-Every push to main now triggers validation and deployment. The workflow publishes only docs/, not the entire repository. A private repository requires a GitHub plan supporting private-repository Pages; the published site may be publicly accessible even when the repository is private. Do not put personal information, credentials, or private answers into docs/. No repository visibility or Pages settings were changed by this commit.
+Every push to main now triggers validation and deployment. The workflow assembles a dedicated static artifact from docs/ with the interactive index.html at its root, then verifies the public URL and JavaScript assets. A root-level index.html also provides the application if branch-root publishing is selected. The README is never the intended homepage. A private repository requires a GitHub plan supporting private-repository Pages; the published site may be publicly accessible even when the repository is private. Do not put personal information, credentials, or private answers into docs/. No repository visibility or Pages settings were changed by this commit.
 
 Run the same content checks locally with `node scripts/validate-site.cjs` and `node --check docs/app.js`. The coding exercise unit tests intentionally fail until a learner implements the exercises; they are not deployment gates.
 
@@ -41,6 +41,9 @@ Run the same content checks locally with `node scripts/validate-site.cjs` and `n
 Try explaining each interview question before revealing the answer. Use the MCQs to identify weak concepts. The full 45-item bank is a reference, not a requirement to finish every exercise in two hours.
 
 ## Files
+- index.html — root-level application fallback for branch publishing
+- scripts/build-site.cjs — creates the deployable website with an explicit homepage
+- scripts/verify-live.cjs — confirms the live root serves the current interactive application
 - docs/index.html — static UI, filters and scrolling layout
 - docs/app.js — feedback, local progress and evaluation-prompt copying
 - docs/data/genai.js — version-controlled question bank

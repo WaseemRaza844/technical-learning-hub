@@ -1,0 +1,18 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const out = path.join(root, '_site');
+fs.rmSync(out, {recursive:true, force:true});
+fs.mkdirSync(out, {recursive:true});
+fs.cpSync(path.join(root,'docs'),path.join(out,'docs'),{recursive:true});
+const html=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
+const entry=html.replace(/(<script\b[^>]*\bsrc=")([^"]+)(")/g, '$1./docs/$2$3');
+const sha=process.env.GITHUB_SHA || 'local';
+const stamped=entry.replace('</head>', '<meta name="learning-hub-build" content="'+sha+'"></head>');
+assert(stamped.includes('id="questions"') && stamped.includes('./docs/app.js') && stamped.includes('./docs/data/genai.js'));
+fs.writeFileSync(path.join(out,'index.html'),stamped);
+fs.writeFileSync(path.join(out,'.nojekyll'),'');
+assert(fs.existsSync(path.join(out,'docs/app.js')) && fs.existsSync(path.join(out,'docs/data/genai.js')));
+assert(!fs.existsSync(path.join(out,'README.md')));
+console.log('Packaged interactive homepage and assets; build '+sha);
