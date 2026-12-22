@@ -5,7 +5,7 @@
 An interactive technical learning and interview preparation platform covering GenAI, machine learning, software engineering, wireless networks, and system design.
 
 ## Learning tracks
-Choose a track tab, review the refresher primer, then practice. All interview answers and code solutions are folded. MCQs provide immediate feedback. No API key or backend required.
+Choose a track tab, review the categorized refresher primer (concept blocks, worked examples, comparison tables and interview takeaways), then practice. Desktop uses up to 1680px of width with responsive columns; each interview answer includes a spoken response and deeper explanation. All interview answers and code solutions are folded. MCQs provide immediate feedback. No API key or backend required.
 
 | Track | Primer topics | Interview/math | MCQs | Python |
 |---|---:|---:|---:|---:|
