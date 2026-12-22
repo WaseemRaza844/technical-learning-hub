@@ -15,8 +15,18 @@ python practice.py
 ```
 Tests initially fail because the functions are intentionally unfinished. Practice locally with the same commands, or open docs/index.html directly (browser dictation and clipboard behavior may vary).
 
-### Optional GitHub Pages
-If your plan supports Pages for a private repository, select Settings → Pages → Deploy from a branch → main → /docs. A private repository does not necessarily mean a private Pages site. Do not publish personal answers or secrets. No Pages configuration was changed by this commit.
+### GitHub Pages — permanent website
+Expected site: https://waseemraza844.github.io/technical-learning-hub/
+
+One-time activation:
+1. Open [Settings → Pages](https://github.com/WaseemRaza844/technical-learning-hub/settings/pages).
+2. Under Build and deployment → Source, choose **GitHub Actions**.
+3. Open [Actions → Validate and deploy learning hub](https://github.com/WaseemRaza844/technical-learning-hub/actions/workflows/pages.yml), select Run workflow, and use main.
+4. After the deployment job succeeds, open the URL in its github-pages environment.
+
+Every push to main now triggers validation and deployment. The workflow publishes only docs/, not the entire repository. A private repository requires a GitHub plan supporting private-repository Pages; the published site may be publicly accessible even when the repository is private. Do not put personal information, credentials, or private answers into docs/. No repository visibility or Pages settings were changed by this commit.
+
+Run the same content checks locally with `node scripts/validate-site.cjs` and `node --check docs/app.js`. The coding exercise unit tests intentionally fail until a learner implements the exercises; they are not deployment gates.
 
 ### Two-hour learning plan
 - 20 min: AI, ML, GenAI, GPT, LLMs and tokens.
