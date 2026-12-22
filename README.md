@@ -5,7 +5,7 @@
 An interactive technical learning and interview preparation platform covering GenAI, machine learning, software engineering, wireless networks, and system design.
 
 ## Learning tracks
-Choose a track tab, review the categorized refresher primer (concept blocks, worked examples, comparison tables and interview takeaways), then practice. Desktop uses up to 1680px of width with responsive columns; each interview answer includes a spoken response and deeper explanation. All interview answers and code solutions are folded. MCQs provide immediate feedback. No API key or backend required.
+Choose a track tab, review the categorized refresher primer (concept blocks, worked examples, comparison tables and interview takeaways), then practice. Desktop uses up to 1680px of width with responsive columns and 19px default body text (17px on small screens); each interview answer includes a spoken response and deeper explanation. All interview answers and code solutions are folded. MCQs provide immediate feedback. No API key or backend required.
 
 | Track | Primer topics | Interview/math | MCQs | Coding |
 |---|---:|---:|---:|---:|
@@ -14,8 +14,12 @@ Choose a track tab, review the categorized refresher primer (concept blocks, wor
 | Deep Learning | 4 | 20 | 10 | 4 |
 | Reinforcement Learning | 4 | 15 | 9 | 3 |
 | Databases & SQL | 7 | 34 | 19 | 12 |
+| Programming | 9 | 59 | 30 | 8 |
 
-Practice files: `practice.py` (GenAI), `practice_ml.py`, `practice_dl.py`, `practice_rl.py`, `practice_sql.py`. The ML pipeline exercise is a separate scikit-learn sketch; other new exercises use the Python standard library and include unit tests.
+Practice files: `practice.py` (GenAI), `practice_ml.py`, `practice_dl.py`, `practice_rl.py`, `practice_sql.py`, `practice_programming.py`. The ML pipeline exercise is a separate scikit-learn sketch; other new exercises use the Python standard library and include unit tests.
+
+### Programming practice
+The programming track prioritizes cross-language concepts (Python, Java, C, C++) including OOP, copying and views, ownership, language runtimes, data structures, concurrency, testing and design. Python exercises use the standard library; run `python practice_programming.py` after implementing TODOs. Run `python practice_programming.py --self-test` to check reference solutions; CI also checks them. C/C++/Java code snippets are illustrative, not standalone executable exercises.
 
 ### Database & SQL practice
 The database track includes a fixed university schema with keys, relationships, normalization, joins, CTEs, window functions and transactions. Use `python practice_sql.py --list` and `python practice_sql.py db-c1 --file answer.sql` to check your SQL against the sample database. `python practice_sql.py --schema` prints the DDL and sample rows. No credentials or database installation required. The runner compares result rows (including ordering); alternate correct queries are accepted. The CI workflow runs `python3 practice_sql.py --self-test` to validate every reference solution.

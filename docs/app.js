@@ -1,5 +1,5 @@
 "use strict";
-const modules=[window.GENAI,window.ML,window.DL,window.RL,window.DB];
+const modules=[window.GENAI,window.ML,window.DL,window.RL,window.DB,window.PROGRAMMING];
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const key="technical-hub-progress-v1";
@@ -20,6 +20,7 @@ function renderPrimer(){
     a.append(el("div",m.topics[p.topic],"primer-topic"),el("h3",p.title));
     p.sections.forEach(s=>{const block=el("section",undefined,"primer-block");block.append(el("h4",s.heading),el("p",s.text));grid.append(block)});
     a.append(grid);
+    if(p.example){const s=el("div",undefined,"sql-example");s.append(el("h4","Illustrative code / language comparison"),el("pre",p.example));a.append(s)}
     if(p.sql){const s=el("div",undefined,"sql-example");s.append(el("h4","SQL / schema example"),el("pre",p.sql));a.append(s)}
     const example=el("div",undefined,"primer-example");example.append(el("strong","Worked example / practical application"),el("p",p.worked));a.append(example);
     const wrap=el("div",undefined,"comparison-wrap"),table=el("table",undefined,"comparison-table"),thead=el("thead"),tr=el("tr"),tbody=el("tbody");

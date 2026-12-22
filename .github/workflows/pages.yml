@@ -27,6 +27,8 @@ jobs:
           node scripts/validate-site.cjs
       - name: Verify SQLite reference queries
         run: python3 practice_sql.py --self-test
+      - name: Verify programming reference solutions
+        run: python3 practice_programming.py --self-test
       - name: Assemble explicit website root
         run: node scripts/build-site.cjs
       - name: Upload static website
