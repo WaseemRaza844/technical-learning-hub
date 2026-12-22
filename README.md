@@ -4,8 +4,17 @@
 
 An interactive technical learning and interview preparation platform covering GenAI, machine learning, software engineering, wireless networks, and system design.
 
-## Start now: GenAI entry-level sprint
-25 interview questions, 15 MCQs and 5 Python exercises, grouped by topic. Answers and code solutions are folded. MCQs show feedback immediately. No API key or backend required.
+## Learning tracks
+Choose a track tab, review the refresher primer, then practice. All interview answers and code solutions are folded. MCQs provide immediate feedback. No API key or backend required.
+
+| Track | Primer topics | Interview/math | MCQs | Python |
+|---|---:|---:|---:|---:|
+| GenAI & LLMs | 5 | 25 | 15 | 5 |
+| Machine Learning | 5 | 24 | 13 | 4 |
+| Deep Learning | 4 | 20 | 10 | 4 |
+| Reinforcement Learning | 4 | 15 | 9 | 3 |
+
+Practice files: `practice.py` (GenAI), `practice_ml.py`, `practice_dl.py`, `practice_rl.py`. The ML pipeline exercise is a separate scikit-learn sketch; other new exercises use the Python standard library and include unit tests.
 
 ### Run in GitHub Codespaces (private)
 Open Code → Codespaces → Create codespace on main. In the terminal:
@@ -38,7 +47,7 @@ Run the same content checks locally with `node scripts/validate-site.cjs` and `n
 - 30 min: prompts, RAG, vector search, agents, LangGraph and MCP.
 - 25 min: evaluation, security, scenarios, and at least two coding challenges.
 
-Try explaining each interview question before revealing the answer. Use the MCQs to identify weak concepts. The full 45-item bank is a reference, not a requirement to finish every exercise in two hours.
+Try explaining each interview question before revealing the answer. Use the MCQs to identify weak concepts. The GenAI 45-item bank is a reference, not a requirement to finish every exercise in two hours.
 
 ## Files
 - index.html — root-level application fallback for branch publishing
@@ -51,4 +60,4 @@ Try explaining each interview question before revealing the answer. Use the MCQs
 - .devcontainer/devcontainer.json — private forwarded development port
 
 ## Limitations
-Voice dictation relies on browser speech recognition and may send speech to the browser provider; raw audio is not stored by this app. Progress stays in browser localStorage and can be exported, not synced across devices. Open-ended grading is done in ChatGPT using copied prompts; code runs in Python, not directly in the web page. No paid services or credentials are required. More modules can be added to the module registry in docs/app.js.
+Voice dictation relies on browser speech recognition and may send speech to the browser provider; raw audio is not stored by this app. Progress stays in browser localStorage and can be exported, not synced across devices. Open-ended grading is done in ChatGPT using copied prompts; code runs in Python, not directly in the web page. No paid services or credentials are required. More modules can be added to the module registry in docs/app.js and included as data scripts in docs/index.html. Each track has a primer and its own unique question IDs.

@@ -23,7 +23,7 @@ jobs:
       - name: Validate website and question bank
         run: |
           node --check docs/app.js
-          node --check docs/data/genai.js
+          for file in docs/data/*.js; do node --check "$file"; done
           node scripts/validate-site.cjs
       - name: Assemble explicit website root
         run: node scripts/build-site.cjs

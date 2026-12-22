@@ -12,9 +12,10 @@ async function verify() {
       const html=await read('');
       assert(html.includes('id="questions"'), 'Public root is not the interactive homepage');
       assert(html.includes('name="learning-hub-build" content="'+sha+'"'), 'Public root is not this deployment yet');
-      const [app,bank]=await Promise.all([read('docs/app.js'),read('docs/data/genai.js')]);
+      const [app,...banks]=await Promise.all([read('docs/app.js'),...['genai','ml','dl','rl'].map(n=>read('docs/data/'+n+'.js'))]);
       assert(app.includes('function render('),'Application script missing');
-      assert(bank.includes('window.GENAI'),'Question bank missing');
+      assert(['GENAI','ML','DL','RL'].every((name,i)=>banks[i].includes('window.'+name)), 'One or more question banks missing');
+      assert(html.includes('id="tracks"') && html.includes('id="primer"'), 'Track tabs or primer missing');
       console.log('Verified live homepage, application script and question bank: '+base);
       return;
     }catch(e){

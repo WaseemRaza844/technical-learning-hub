@@ -16,12 +16,15 @@ for (const script of scripts) {
   if (script.startsWith('data/')) vm.runInContext(fs.readFileSync(file, 'utf8'), context, {timeout: 1000});
 }
 const modules = Object.values(context.window);
-assert(modules.length > 0, 'No modules loaded');
+assert(modules.length === 4, 'Expected four learning tracks');
 const ids = new Set();
 let total = 0;
 const nonempty = x => typeof x === 'string' && x.trim().length > 0;
 for (const m of modules) {
   assert(nonempty(m.title) && Array.isArray(m.topics) && m.topics.length && m.topics.every(nonempty), 'Invalid module metadata');
+  assert(nonempty(m.short) && nonempty(m.practice) && fs.existsSync(path.resolve(root,'..',m.practice)), 'Missing track metadata or practice file');
+  assert(Array.isArray(m.primer) && m.primer.length === m.topics.length && new Set(m.primer.map(p=>p.topic)).size === m.topics.length, 'Expected one primer per topic');
+  for (const p of m.primer) assert(Number.isInteger(p.topic) && p.topic >= 0 && p.topic < m.topics.length && nonempty(p.title) && Array.isArray(p.paragraphs) && p.paragraphs.length && p.paragraphs.every(nonempty), 'Invalid primer');
   for (const type of ['oral', 'mcq', 'code']) {
     assert(Array.isArray(m[type]), 'Missing question list: ' + type);
     for (const q of m[type]) {
