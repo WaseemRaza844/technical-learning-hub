@@ -16,7 +16,7 @@ for (const script of scripts) {
   if (script.startsWith('data/')) vm.runInContext(fs.readFileSync(file, 'utf8'), context, {timeout: 1000});
 }
 const modules = Object.values(context.window);
-assert(modules.length === 4, 'Expected four learning tracks');
+assert(modules.length === 5, 'Expected five learning tracks');
 const ids = new Set();
 let total = 0;
 const nonempty = x => typeof x === 'string' && x.trim().length > 0;
@@ -31,6 +31,7 @@ for (const m of modules) {
     assert(nonempty(p.comparison.title)&&Array.isArray(p.comparison.headers)&&p.comparison.headers.every(nonempty)&&p.comparison.headers.length>=2, 'Invalid comparison header');
     assert(Array.isArray(p.comparison.rows)&&p.comparison.rows.length>=2&&p.comparison.rows.every(r=>Array.isArray(r)&&r.length===p.comparison.headers.length&&r.every(nonempty)), 'Invalid comparison rows');
   }
+  if(m.language === 'SQL') { assert(nonempty(m.schema) && nonempty(m.diagram) && m.primer.every(p=>nonempty(p.sql)), 'SQL schema/primer missing'); assert(m.code.every(q=>Array.isArray(q.expected)), 'SQL expected rows missing'); }
   for (const type of ['oral', 'mcq', 'code']) {
     assert(Array.isArray(m[type]), 'Missing question list: ' + type);
     for (const q of m[type]) {

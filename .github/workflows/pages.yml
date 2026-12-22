@@ -25,6 +25,8 @@ jobs:
           node --check docs/app.js
           for file in docs/data/*.js; do node --check "$file"; done
           node scripts/validate-site.cjs
+      - name: Verify SQLite reference queries
+        run: python3 practice_sql.py --self-test
       - name: Assemble explicit website root
         run: node scripts/build-site.cjs
       - name: Upload static website

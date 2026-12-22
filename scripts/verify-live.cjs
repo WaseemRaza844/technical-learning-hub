@@ -12,11 +12,12 @@ async function verify() {
       const html=await read('');
       assert(html.includes('id="questions"'), 'Public root is not the interactive homepage');
       assert(html.includes('name="learning-hub-build" content="'+sha+'"'), 'Public root is not this deployment yet');
-      const [app,...banks]=await Promise.all([read('docs/app.js'),...['genai','ml','dl','rl'].map(n=>read('docs/data/'+n+'.js'))]);
+      const [app,...banks]=await Promise.all([read('docs/app.js'),...['genai','ml','dl','rl','db'].map(n=>read('docs/data/'+n+'.js'))]);
       assert(app.includes('function render('),'Application script missing');
-      assert(['GENAI','ML','DL','RL'].every((name,i)=>banks[i].includes('window.'+name)), 'One or more question banks missing');
+      assert(['GENAI','ML','DL','RL','DB'].every((name,i)=>banks[i].includes('window.'+name)), 'One or more question banks missing');
       assert(html.includes('id="tracks"') && html.includes('id="primer"') && html.includes('1680px') && html.includes('primer-grid'), 'Updated layout missing');
       assert(app.includes('Deeper explanation / practical example') && banks.every(b=>b.includes('"comparison"')&&b.includes('"detail"')), 'Expanded learning content missing');
+      assert(app.includes('window.DB') && app.includes('Practice database: Students') && banks[4].includes('CREATE TABLE enrollments'), 'Database track missing');
       console.log('Verified live homepage, application script and question bank: '+base);
       return;
     }catch(e){
